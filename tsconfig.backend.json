@@ -25,6 +25,7 @@
   },
   "include": [
     "index.ts",
-    "src/backend/**/*"
+    "src/backend/**/*",
+    "src/shared/**/*",
   ],
 }

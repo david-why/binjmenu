@@ -9,6 +9,7 @@
     "module": "ESNext",
     "moduleDetection": "force",
     "jsx": "preserve",
+    "jsxImportSource": "vue",
     "allowJs": true,
     // Bundler mode
     "moduleResolution": "bundler",
@@ -24,6 +25,7 @@
     "noPropertyAccessFromIndexSignature": false
   },
   "include": [
-    "src/frontend/**/*"
+    "src/frontend/**/*",
+    "src/shared/**/*"
   ],
 }

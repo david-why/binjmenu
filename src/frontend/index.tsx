@@ -1,22 +1,26 @@
 import 'bootstrap'
 
-import { createApp, ref } from 'vue'
+import { createApp, onMounted, ref } from 'vue'
+import type { RecipeTable } from '../shared/types'
+import { getMenu } from './service'
+import MenuView from './components/MenuView'
 
 const app = createApp({
   setup() {
-    const x = ref(0)
+    const menu = ref<RecipeTable>()
+
+    onMounted(async () => {
+      menu.value = await getMenu('en')
+    })
 
     return () => (
-      <div>
-        <h1 className="text-center">Hello, Vue 3!</h1>
-        <p className="text-center">x = {x.value}</p>
-        <div className="text-center">
-          <button className="btn btn-primary" onClick={() => x.value++}>
-            Increment
-          </button>
-        </div>
+      <div class="container mt-4">
+        <h1>BINJ Menu</h1>
+        {!menu.value && <p>Loading...</p>}
+        {menu.value && <MenuView menu={menu.value} />}
       </div>
     )
   },
 })
+
 app.mount('#app')
