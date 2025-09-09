@@ -1,0 +1,20 @@
+{
+  "references": [
+    {
+      "path": "./tsconfig.backend.json"
+    },
+    {
+      "path": "./tsconfig.frontend.json"
+    }
+  ],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "vue": ["./node_modules/vue/dist/vue.esm-bundler.js"]
+    },
+    "jsx": "preserve",
+    "jsxImportSource": "vue"
+  }
+}
