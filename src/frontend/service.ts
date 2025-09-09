@@ -7,7 +7,7 @@ export async function getMenu(
   const res = await fetch(`/api/menu?locale=${locale}`, { signal })
   const data = (await res.json()) as APIResponse<RecipeTable>
   if (!data.success) {
-    throw new Error(data.message ?? 'Failed to fetch menu')
+    throw new Error('Error: ' + (data.message ?? 'Failed to fetch menu'))
   }
   return data.data
 }

@@ -10,6 +10,8 @@ const app = createApp({
     const menu = ref<RecipeTable>()
     const language = ref<'en' | 'zh'>('en')
 
+    const errorMessage = ref('')
+
     watch(
       language,
       async () => {
@@ -20,7 +22,7 @@ const app = createApp({
           menu.value = await getMenu(language.value, { signal: controller.signal })
         } catch (e) {
           if (e instanceof Error && e.name === 'AbortError') return
-          throw e
+          errorMessage.value = (e as any).message || 'An unknown error occurred.'
         }
       },
       { immediate: true },
@@ -43,6 +45,7 @@ const app = createApp({
             中文
           </button>
         </nav>
+        {errorMessage.value && <div class="alert alert-danger">{errorMessage.value}</div>}
         {!menu.value && <p>Loading...</p>}
         {menu.value && <MenuView menu={menu.value} />}
       </div>
