@@ -22,14 +22,22 @@ export default defineComponent({
                   <div class="card mb-2" key={dish.foodName}>
                     <div class="ratio ratio-1x1">
                       <img
-                        src={dish.pic}
+                        src={
+                          dish.pic ||
+                          'https://hc-cdn.hel1.your-objectstorage.com/s/v3/3835e6f08714b91e0b2897389d1bdd0aa115d026_placeholder.png'
+                        }
                         class="card-img-top object-fit-cover"
                         alt={dish.foodName}
                       />
                     </div>
                     <div class="card-body">
-                      <h5 class="card-title">{dish.foodName}</h5>
-                      <p class="card-text"></p>
+                      <h5 class={`card-title${dish.allergen === 'YES' ? ' text-danger' : ''}`}>
+                        {dish.foodName}
+                        {dish.spicy === 'YES' ? '🌶' : ''}
+                      </h5>
+                      <p class="card-text">
+                        {dish.allergenRemark ? `⚠️ ${dish.allergenRemark}` : ''}
+                      </p>
                     </div>
                   </div>
                 </div>
