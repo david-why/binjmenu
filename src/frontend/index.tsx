@@ -1,6 +1,6 @@
 import 'bootstrap'
 
-import { createApp, onMounted, ref } from 'vue'
+import { createApp, onMounted, onWatcherCleanup, ref, watch } from 'vue'
 import type { RecipeTable } from '../shared/types'
 import { getMenu } from './service'
 import MenuView from './components/MenuView'
@@ -8,14 +8,41 @@ import MenuView from './components/MenuView'
 const app = createApp({
   setup() {
     const menu = ref<RecipeTable>()
+    const language = ref<'en' | 'zh'>('en')
 
-    onMounted(async () => {
-      menu.value = await getMenu('en')
-    })
+    watch(
+      language,
+      async () => {
+        menu.value = undefined
+        const controller = new AbortController()
+        onWatcherCleanup(() => controller.abort())
+        try {
+          menu.value = await getMenu(language.value, { signal: controller.signal })
+        } catch (e) {
+          if (e instanceof Error && e.name === 'AbortError') return
+          throw e
+        }
+      },
+      { immediate: true },
+    )
 
     return () => (
       <div class="container mt-4">
         <h1>BINJ Menu</h1>
+        <nav class="nav nav-underline mb-2">
+          <button
+            class={`nav-link${language.value === 'en' ? ' active' : ''}`}
+            onClick={() => (language.value = 'en')}
+          >
+            en
+          </button>
+          <button
+            class={`nav-link${language.value === 'zh' ? ' active' : ''}`}
+            onClick={() => (language.value = 'zh')}
+          >
+            中文
+          </button>
+        </nav>
         {!menu.value && <p>Loading...</p>}
         {menu.value && <MenuView menu={menu.value} />}
       </div>
